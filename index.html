@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quinta Mi Refugio · Casas de campo en Pedro Vicente Maldonado</title>
+<meta name="description" content="Dos casas de campo en Pedro Vicente Maldonado, Ecuador. Río privado, tres piscinas con tobogán, fogatas y naturaleza a solo 2 horas de Quito. Reserva por Airbnb.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --musgo:#23402E;        /* verde bosque profundo */
+    --hoja:#3E6B4A;         /* verde hoja */
+    --neblina:#F2F6EF;      /* fondo claro con tinte verde */
+    --rio:#2C7A6E;          /* verde-azul del río */
+    --fogata:#D97925;       /* ámbar de fogata — solo para reservar */
+    --tinta:#1C271F;        /* texto principal */
+    --tinta-suave:#5A6B5E;  /* texto secundario */
+    --blanco:#FFFFFF;
+    --radio:18px;
+    --sombra:0 10px 30px rgba(35,64,46,.10);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+  body{
+    font-family:"Figtree",system-ui,sans-serif;
+    color:var(--tinta);
+    background:var(--neblina);
+    line-height:1.6;
+    font-size:17px;
+  }
+  h1,h2,h3{font-family:"Bricolage Grotesque","Figtree",sans-serif;line-height:1.12;font-weight:700;color:var(--musgo)}
+  img{display:block;max-width:100%}
+  a{color:var(--rio)}
+
+  .contenedor{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  /* ---------- barra superior ---------- */
+  .barra{
+    position:sticky;top:0;z-index:50;
+    background:rgba(242,246,239,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(35,64,46,.12);
+  }
+  .barra-inner{
+    max-width:1120px;margin:0 auto;padding:12px 20px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+  }
+  .marca{
+    font-family:"Bricolage Grotesque",sans-serif;
+    font-weight:800;font-size:1.15rem;color:var(--musgo);
+    text-decoration:none;display:flex;align-items:center;gap:9px;
+  }
+  .marca svg{flex:none}
+  .menu{display:flex;gap:6px;list-style:none}
+  .menu a{
+    text-decoration:none;color:var(--tinta);font-weight:600;font-size:.95rem;
+    padding:9px 14px;border-radius:999px;
+  }
+  .menu a:hover{background:rgba(62,107,74,.12)}
+  .menu a:focus-visible{outline:3px solid var(--rio);outline-offset:2px}
+  @media (max-width:720px){ .menu{display:none} }
+
+  /* ---------- botones ---------- */
+  .boton{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font-weight:700;font-size:1.02rem;text-decoration:none;
+    padding:15px 26px;border-radius:999px;
+    min-height:52px; /* objetivo táctil cómodo */
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .boton:focus-visible{outline:3px solid var(--musgo);outline-offset:3px}
+  .boton-fogata{
+    background:var(--fogata);color:#fff;
+    box-shadow:0 6px 18px rgba(217,121,37,.35);
+  }
+  .boton-fogata:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(217,121,37,.42)}
+  .boton-borde{
+    background:transparent;color:var(--musgo);
+    border:2px solid var(--musgo);
+  }
+  .boton-borde:hover{background:rgba(35,64,46,.07)}
+  .boton-whatsapp{
+    background:#1FAF57;color:#fff;
+    box-shadow:0 6px 18px rgba(31,175,87,.32);
+  }
+  .boton-whatsapp:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(31,175,87,.4)}
+  .boton-whatsapp svg{flex:none}
+
+  /* ---------- héroe ---------- */
+  .heroe{padding:56px 0 0}
+  .heroe-grid{
+    display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;
+    max-width:1120px;margin:0 auto;padding:0 20px;
+  }
+  .etiqueta{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(44,122,110,.12);color:var(--rio);
+    font-weight:700;font-size:.85rem;letter-spacing:.04em;
+    padding:7px 14px;border-radius:999px;margin-bottom:20px;
+  }
+  .heroe h1{font-size:clamp(2.2rem,4.6vw,3.4rem);margin-bottom:18px}
+  .heroe h1 em{font-style:normal;color:var(--rio)}
+  .heroe p{color:var(--tinta-suave);font-size:1.12rem;max-width:34em;margin-bottom:30px}
+  .heroe-acciones{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:34px}
+  .confianza{display:flex;flex-wrap:wrap;gap:22px;color:var(--tinta-suave);font-size:.95rem}
+  .confianza strong{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.35rem;color:var(--musgo)}
+  .heroe-fotos{
+    display:grid;grid-template-columns:1fr 1fr;grid-template-rows:180px 180px;gap:12px;
+  }
+  .heroe-fotos img{
+    width:100%;height:100%;object-fit:cover;border-radius:var(--radio);
+    box-shadow:var(--sombra);
+  }
+  .heroe-fotos img:first-child{grid-row:span 2;height:100%}
+  @media (max-width:880px){
+    .heroe-grid{grid-template-columns:1fr;gap:36px}
+    .heroe-fotos{grid-template-rows:150px 150px}
+  }
+
+  /* ---------- río divisor (firma) ---------- */
+  .rio-divisor{display:block;width:100%;height:70px;margin:40px 0 0}
+
+  /* ---------- secciones ---------- */
+  section{padding:64px 0}
+  .seccion-cabeza{max-width:640px;margin-bottom:40px}
+  .seccion-cabeza h2{font-size:clamp(1.7rem,3.2vw,2.4rem);margin-bottom:10px}
+  .seccion-cabeza p{color:var(--tinta-suave);font-size:1.05rem}
+
+  /* ---------- casas ---------- */
+  .casa{
+    background:var(--blanco);border-radius:26px;box-shadow:var(--sombra);
+    overflow:hidden;margin-bottom:44px;
+  }
+  .galeria{
+    display:flex;gap:10px;overflow-x:auto;padding:14px;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+  }
+  .galeria::-webkit-scrollbar{height:8px}
+  .galeria::-webkit-scrollbar-thumb{background:rgba(35,64,46,.25);border-radius:8px}
+  .galeria img{
+    height:260px;width:auto;flex:none;border-radius:14px;
+    scroll-snap-align:start;object-fit:cover;
+    cursor:zoom-in;transition:filter .15s ease;
+  }
+  .galeria img:hover{filter:brightness(1.06)}
+  @media (max-width:720px){ .galeria img{height:200px} }
+  .galeria-pista{
+    text-align:center;color:var(--tinta-suave);font-size:.85rem;padding:0 14px 4px;
+  }
+  .galeria-wrap{position:relative}
+  .flecha{
+    position:absolute;top:50%;transform:translateY(-50%);z-index:5;
+    width:48px;height:48px;border-radius:50%;border:none;cursor:pointer;
+    background:rgba(255,255,255,.95);color:var(--musgo);
+    box-shadow:0 4px 14px rgba(28,39,31,.28);
+    display:flex;align-items:center;justify-content:center;
+    transition:background .15s ease, opacity .15s ease;
+  }
+  .flecha:hover{background:#fff}
+  .flecha:focus-visible{outline:3px solid var(--rio);outline-offset:2px}
+  .flecha[disabled]{opacity:.35;cursor:default}
+  .flecha svg{width:22px;height:22px}
+  .flecha-izq{left:24px}
+  .flecha-der{right:24px}
+  @media (max-width:720px){
+    .flecha{width:42px;height:42px}
+    .flecha-izq{left:16px}
+    .flecha-der{right:16px}
+  }
+  .casa-cuerpo{padding:22px 30px 34px}
+  .casa-titulo{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:6px}
+  .casa-titulo h3{font-size:1.6rem}
+  .insignia{
+    background:rgba(217,121,37,.14);color:#A85A14;
+    font-size:.8rem;font-weight:700;padding:5px 12px;border-radius:999px;
+  }
+  .insignia-verde{background:rgba(44,122,110,.13);color:var(--rio)}
+  .puntaje{display:flex;align-items:center;gap:8px;color:var(--tinta-suave);margin-bottom:18px;font-size:.98rem}
+  .puntaje strong{color:var(--tinta);font-size:1.05rem}
+  .capacidad{
+    display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px;
+  }
+  .capacidad span{
+    display:inline-flex;align-items:center;gap:7px;
+    background:var(--neblina);border-radius:12px;padding:9px 14px;
+    font-weight:600;font-size:.93rem;color:var(--musgo);
+  }
+  .casa-desc{color:var(--tinta-suave);margin-bottom:20px;max-width:60em}
+  .comodidades{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+  .comodidades li{
+    list-style:none;font-size:.88rem;font-weight:600;color:var(--hoja);
+    border:1.5px solid rgba(62,107,74,.35);border-radius:999px;padding:6px 13px;
+  }
+  .casa-acciones{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .nota-reserva{font-size:.88rem;color:var(--tinta-suave)}
+
+  /* ---------- la quinta ---------- */
+  .quinta{background:var(--musgo);color:#E9F0E8}
+  .quinta .seccion-cabeza h2{color:#fff}
+  .quinta .seccion-cabeza p{color:rgba(233,240,232,.75)}
+  .quinta-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;
+  }
+  .quinta-item{
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+    border-radius:var(--radio);padding:22px;
+  }
+  .quinta-item .icono{font-size:1.7rem;margin-bottom:10px;display:block}
+  .quinta-item h3{color:#fff;font-size:1.08rem;margin-bottom:6px}
+  .quinta-item p{color:rgba(233,240,232,.72);font-size:.93rem}
+
+  /* ---------- tours ---------- */
+  .tours-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+  .tour{
+    background:var(--blanco);border-radius:var(--radio);box-shadow:var(--sombra);
+    padding:26px;display:flex;flex-direction:column;
+  }
+  .tour h3{font-size:1.2rem;margin-bottom:4px}
+  .tour .duracion{color:var(--fogata);font-weight:700;font-size:.85rem;margin-bottom:14px}
+  .tour ul{list-style:none;display:grid;gap:8px}
+  .tour li{padding-left:24px;position:relative;color:var(--tinta-suave);font-size:.95rem}
+  .tour li::before{content:"✓";position:absolute;left:0;color:var(--rio);font-weight:700}
+  .tour-nota{margin-top:24px;color:var(--tinta-suave);font-size:.92rem}
+
+  /* ---------- reseñas ---------- */
+  .resenas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+  .resena{
+    background:var(--blanco);border-radius:var(--radio);box-shadow:var(--sombra);padding:26px;
+  }
+  .estrellas{color:var(--fogata);letter-spacing:2px;margin-bottom:12px}
+  .resena p{color:var(--tinta-suave);font-size:.97rem;margin-bottom:16px}
+  .resena footer{font-weight:700;color:var(--musgo);font-size:.92rem}
+  .resena footer span{display:block;font-weight:500;color:var(--tinta-suave);font-size:.85rem}
+
+  /* ---------- info práctica ---------- */
+  .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+  .info-item{
+    background:var(--blanco);border-radius:var(--radio);padding:24px;box-shadow:var(--sombra);
+  }
+  .info-item h3{font-size:1.05rem;margin-bottom:8px;display:flex;align-items:center;gap:9px}
+  .info-item p{color:var(--tinta-suave);font-size:.95rem}
+
+  /* ---------- pie ---------- */
+  .pie{background:var(--tinta);color:rgba(255,255,255,.75);padding:44px 0 110px;font-size:.92rem}
+  .pie-inner{max-width:1120px;margin:0 auto;padding:0 20px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+  .pie a{color:#fff}
+  @media (min-width:721px){ .pie{padding-bottom:44px} }
+
+  /* ---------- visor de fotos (lightbox) ---------- */
+  .visor{
+    position:fixed;inset:0;z-index:100;
+    background:rgba(18,26,20,.94);
+    display:none;align-items:center;justify-content:center;
+  }
+  .visor.abierto{display:flex}
+  .visor-lienzo{
+    position:absolute;inset:0;
+    display:flex;align-items:center;justify-content:center;
+    overflow:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  .visor-lienzo img{
+    max-width:92vw;max-height:86vh;
+    border-radius:10px;cursor:zoom-in;
+    box-shadow:0 20px 60px rgba(0,0,0,.5);
+    transition:max-width .2s ease, max-height .2s ease;
+  }
+  .visor.ampliado .visor-lienzo{align-items:flex-start;justify-content:flex-start}
+  .visor.ampliado .visor-lienzo img{
+    max-width:none;max-height:none;height:auto;
+    cursor:zoom-out;border-radius:0;margin:auto;
+    transition:none;
+  }
+  .visor-boton{
+    position:absolute;z-index:110;
+    width:50px;height:50px;border-radius:50%;border:none;cursor:pointer;
+    background:rgba(255,255,255,.14);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    backdrop-filter:blur(4px);
+    transition:background .15s ease;
+  }
+  .visor-boton:hover{background:rgba(255,255,255,.28)}
+  .visor-boton:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .visor-boton svg{width:24px;height:24px}
+  .visor-cerrar{top:18px;right:18px}
+  .visor-ant{left:18px;top:50%;transform:translateY(-50%)}
+  .visor-sig{right:18px;top:50%;transform:translateY(-50%)}
+  .visor-contador{
+    position:absolute;bottom:20px;left:50%;transform:translateX(-50%);
+    color:rgba(255,255,255,.85);font-weight:600;font-size:.95rem;
+    background:rgba(0,0,0,.35);padding:6px 16px;border-radius:999px;
+    z-index:110;
+  }
+  .visor-pista{
+    position:absolute;top:24px;left:50%;transform:translateX(-50%);
+    color:rgba(255,255,255,.65);font-size:.85rem;z-index:110;
+  }
+  @media (max-width:720px){
+    .visor-boton{width:44px;height:44px}
+    .visor-ant{left:10px}
+    .visor-sig{right:10px}
+    .visor-pista{display:none}
+  }
+  body.sin-scroll{overflow:hidden}
+
+  /* ---------- barra móvil de reserva ---------- */
+  .reserva-movil{
+    position:fixed;bottom:0;left:0;right:0;z-index:60;
+    display:none;gap:10px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));
+    background:rgba(255,255,255,.96);backdrop-filter:blur(8px);
+    border-top:1px solid rgba(35,64,46,.15);
+  }
+  .reserva-movil .boton{flex:1;padding:13px 10px;font-size:.95rem;min-height:50px}
+  @media (max-width:720px){ .reserva-movil{display:flex} }
+</style>
+</head>
+<body>
+
+<!-- barra superior -->
+<nav class="barra" aria-label="Navegación principal">
+  <div class="barra-inner">
+    <a class="marca" href="#inicio">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+        <path d="M13 2 3 12h3v10h6v-6h2v6h6V12h3L13 2Z" fill="#23402E"/>
+        <path d="M2 23c2.5-2 5-2 7.5 0s5 2 7.5 0 4.5-2 7 0" stroke="#2C7A6E" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+      </svg>
+      Quinta Mi Refugio
+    </a>
+    <ul class="menu">
+      <li><a href="#casas">Las casas</a></li>
+      <li><a href="#quinta">La quinta</a></li>
+      <li><a href="#tours">Tours</a></li>
+      <li><a href="#resenas">Reseñas</a></li>
+      <li><a href="#info">Cómo llegar</a></li>
+    </ul>
+    <a class="boton boton-fogata" href="#casas" style="padding:11px 20px;min-height:44px">Reservar</a>
+  </div>
+</nav>
+
+<!-- héroe -->
+<header class="heroe" id="inicio">
+  <div class="heroe-grid">
+    <div>
+      <span class="etiqueta">🌿 Pedro Vicente Maldonado · Pichincha, Ecuador</span>
+      <h1>Un <em>río privado</em>, tres piscinas y noches de fogata a 2 horas de Quito</h1>
+      <p>Dos casas de campo en plena naturaleza, ideales para desconectarte en familia o con amigos. Pet friendly, con llegada autónoma y anfitrión Superhost que responde en menos de una hora.</p>
+      <div class="heroe-acciones">
+        <a class="boton boton-fogata" href="#casas">Elige tu casa</a>
+        <a class="boton boton-borde" href="#quinta">Conoce la quinta</a>
+      </div>
+      <div class="confianza" aria-label="Datos de confianza">
+        <div><strong>4,9★</strong> 161 reseñas en Airbnb</div>
+        <div><strong>5 años</strong> como Superanfitrión</div>
+        <div><strong>100 %</strong> índice de respuesta</div>
+      </div>
+    </div>
+    <div class="heroe-fotos" aria-hidden="true">
+      <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1221169669467628783/original/0e165f7d-f0d1-4865-bd74-109c32e42f00.jpeg?im_w=720" alt="">
+      <img src="https://a0.muscache.com/im/pictures/050034ce-103f-4c37-8674-0d9eec564bdc.jpg?im_w=720" alt="">
+      <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1221169669467628783/original/8a0afd79-4e13-4516-8b73-3b7630ccb127.jpeg?im_w=720" alt="">
+    </div>
+  </div>
+  <!-- río divisor: firma de la página -->
+  <svg class="rio-divisor" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 35 C 180 10, 360 60, 540 35 S 900 10, 1080 35 1440 60, 1440 35 L1440 70 0 70 Z" fill="rgba(44,122,110,.12)"/>
+    <path d="M0 35 C 180 10, 360 60, 540 35 S 900 10, 1080 35 1440 60, 1440 35" stroke="#2C7A6E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  </svg>
+</header>
+
+<!-- las casas -->
+<section id="casas">
+  <div class="contenedor">
+    <div class="seccion-cabeza">
+      <h2>Dos casas, una misma quinta</h2>
+      <p>Ambas están dentro de la misma quinta y comparten el río, las piscinas y las áreas de juego. Elige según cuántos son.</p>
+    </div>
+
+    <!-- casa 1: Mi Refugio -->
+    <article class="casa" id="casa-refugio">
+      <div class="galeria-wrap">
+      <div class="galeria" tabindex="0" aria-label="Fotos de Mi Refugio, desliza para ver más">
+        <img src="https://a0.muscache.com/im/pictures/050034ce-103f-4c37-8674-0d9eec564bdc.jpg?im_w=720" alt="Vista exterior de la casa Mi Refugio">
+        <img src="https://a0.muscache.com/im/pictures/a320264c-f169-40aa-aa06-77b6e71f5d2c.jpg?im_w=720" alt="Interior de Mi Refugio">
+        <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-49833797/original/6cbc8cd7-0fff-462a-b70f-bca92ea504a5.jpeg?im_w=720" alt="Ambiente de Mi Refugio">
+        <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-49833797/original/e71fdfb5-f90d-4879-ba81-a1a81531d4bb.jpeg?im_w=720" alt="Espacios de Mi Refugio">
+        <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-49833797/original/1b97a1ea-72f1-424f-96a3-0e92c6c1066d.jpeg?im_w=720" alt="Detalle de Mi Refugio">
+        <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-49833797/original/16a20181-34ba-4dd2-aa1b-75beacc4edfe.jpeg?im_w=720" alt="Área común de Mi Refugio">
+        <img src="https://a0.muscache.com/im/pictures/0f3391f6-5ab2-4237-88ca-d8a8786d835e.jpg?im_w=720" alt="Vista desde Mi Refugio">
+        <img src="https://a0.muscache.com/im/pictures/487b2134-e4c8-4735-bbce-9cb7074089d5.jpg?im_w=720" alt="Alrededores de Mi Refugio">
+      </div>
+      <button class="flecha flecha-izq" type="button" aria-label="Foto anterior" disabled>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="flecha flecha-der" type="button" aria-label="Foto siguiente">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      </div>
+      <p class="galeria-pista">Toca una foto para verla en grande · desliza o usa las flechas para ver más</p>
+      <div class="casa-cuerpo">
+        <div class="casa-titulo">
+          <h3>“Mi Refugio” casa campestre</h3>
+          <span class="insignia">❤ Favorito entre huéspedes</span>
+          <span class="insignia insignia-verde">🐾 Pet friendly</span>
+        </div>
+        <p class="puntaje">⭐ <strong>4,88</strong> · 120 reseñas en Airbnb</p>
+        <div class="capacidad">
+          <span>👥 12 huéspedes</span>
+          <span>🛏 3 habitaciones · 7 camas</span>
+          <span>🛁 2 baños con agua caliente</span>
+        </div>
+        <p class="casa-desc">La casa más grande de la quinta, con balcón panorámico y vista al valle. Tres dormitorios con camas matrimoniales y literas, cocina totalmente equipada con cafetera, y un área de asados con horno de leña y comedor exterior. Sala con TV smart y zona de trabajo por si necesitas conectarte.</p>
+        <ul class="comodidades">
+          <li>Balcón panorámico</li>
+          <li>Horno de leña</li>
+          <li>Cocina equipada</li>
+          <li>Wifi</li>
+          <li>TV smart</li>
+          <li>Zona de trabajo</li>
+          <li>2 parqueaderos</li>
+          <li>Llegada autónoma</li>
+        </ul>
+        <div class="casa-acciones">
+          <a class="boton boton-fogata" href="https://www.airbnb.com.ec/rooms/49833797" target="_blank" rel="noopener">Reservar Mi Refugio en Airbnb</a>
+          <a class="boton boton-whatsapp" href="https://wa.me/593985933173?text=Hola%2C%20estoy%20interesado%20en%20la%20casa%20%E2%80%9CMi%20Refugio%E2%80%9D%20y%20quisiera%20m%C3%A1s%20informaci%C3%B3n" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.65 15L2 22l5.15-1.35A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.06.8.82-2.98-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.13c-.25-.13-1.47-.72-1.7-.8-.22-.09-.39-.13-.55.12-.17.25-.64.8-.78.97-.14.17-.29.19-.54.06a6.7 6.7 0 0 1-3.35-2.93c-.25-.43.25-.4.72-1.34.08-.17.04-.31-.02-.44-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.42-.55-.42h-.47c-.17 0-.44.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.9 2.4 1.02 2.57.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29Z"/></svg>
+            Escríbeme por WhatsApp
+          </a>
+          <span class="nota-reserva">La reserva se paga de forma segura en Airbnb</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- casa 2: Naturaleza -->
+    <article class="casa" id="casa-wasi-loma">
+      <div class="galeria-wrap">
+      <div class="galeria" tabindex="0" aria-label="Fotos de Wasi Loma, desliza para ver más">
+        <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1221169669467628783/original/0e165f7d-f0d1-4865-bd74-109c32e42f00.jpeg?im_w=720" alt="Vista exterior de Wasi Loma">
+        <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1221169669467628783/original/8a0afd79-4e13-4516-8b73-3b7630ccb127.jpeg?im_w=720" alt="Interior de Wasi Loma">
+        <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1221169669467628783/original/9db6b9fe-c3b4-472b-829f-fb1e6f7b6f52.jpeg?im_w=720" alt="Ambiente de Wasi Loma">
+        <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1221169669467628783/original/68081c58-3fa2-4f10-bc69-42e89a040805.jpeg?im_w=720" alt="Espacios de Wasi Loma">
+        <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1221169669467628783/original/7e896231-1571-42a7-b185-a9a09005139d.jpeg?im_w=720" alt="Detalle de Wasi Loma">
+        <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1221169669467628783/original/283b36e0-c1c4-462e-b066-47d3aa001e01.jpeg?im_w=720" alt="Área común de Wasi Loma">
+        <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1221169669467628783/original/b20ac91d-1c83-41e5-8702-7635cbfdbb08.jpeg?im_w=720" alt="Vista desde Wasi Loma">
+        <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1221169669467628783/original/902aa35a-7705-459d-b716-31f4cea886aa.jpeg?im_w=720" alt="Alrededores de Wasi Loma">
+      </div>
+      <button class="flecha flecha-izq" type="button" aria-label="Foto anterior" disabled>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="flecha flecha-der" type="button" aria-label="Foto siguiente">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      </div>
+      <p class="galeria-pista">Toca una foto para verla en grande · desliza o usa las flechas para ver más</p>
+      <div class="casa-cuerpo">
+        <div class="casa-titulo">
+          <h3>Wasi Loma</h3>
+          <span class="insignia insignia-verde">🐾 Pet friendly</span>
+          <span class="insignia insignia-verde">🔑 Cerradura inteligente</span>
+        </div>
+        <p class="puntaje">⭐ <strong>4,8</strong> · 41 reseñas en Airbnb</p>
+        <div class="capacidad">
+          <span>👥 10 huéspedes</span>
+          <span>🛏 2 habitaciones + estudio · 7 camas</span>
+          <span>🛁 2 baños con agua caliente</span>
+        </div>
+        <p class="casa-desc">Perfecta para grupos medianos: dos dormitorios con cama matrimonial y litera, más una habitación estudio con sofá cama. Área de barbacoa con parrilla integrada, comedor al aire libre, zona de hamaca, terraza y hasta una ducha al aire libre para refrescarte después de la caminata.</p>
+        <ul class="comodidades">
+          <li>Área BBQ con comedor exterior</li>
+          <li>Zona de hamaca</li>
+          <li>Ducha al aire libre</li>
+          <li>Cocina equipada</li>
+          <li>Wifi</li>
+          <li>TV smart</li>
+          <li>Aire acondicionado</li>
+          <li>2 parqueaderos</li>
+        </ul>
+        <div class="casa-acciones">
+          <a class="boton boton-fogata" href="https://www.airbnb.com.ec/rooms/1221169669467628783" target="_blank" rel="noopener">Reservar Wasi Loma en Airbnb</a>
+          <a class="boton boton-whatsapp" href="https://wa.me/593985933173?text=Hola%2C%20estoy%20interesado%20en%20la%20casa%20Wasi%20Loma%20y%20quisiera%20m%C3%A1s%20informaci%C3%B3n" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.65 15L2 22l5.15-1.35A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.06.8.82-2.98-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.13c-.25-.13-1.47-.72-1.7-.8-.22-.09-.39-.13-.55.12-.17.25-.64.8-.78.97-.14.17-.29.19-.54.06a6.7 6.7 0 0 1-3.35-2.93c-.25-.43.25-.4.72-1.34.08-.17.04-.31-.02-.44-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.42-.55-.42h-.47c-.17 0-.44.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.9 2.4 1.02 2.57.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29Z"/></svg>
+            Escríbeme por WhatsApp
+          </a>
+          <span class="nota-reserva">La reserva se paga de forma segura en Airbnb</span>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- la quinta -->
+<section class="quinta" id="quinta">
+  <div class="contenedor">
+    <div class="seccion-cabeza">
+      <h2>Todo esto te espera afuera</h2>
+      <p>Las dos casas comparten los espacios de la quinta. Hospédate en cualquiera y disfruta de todo.</p>
+    </div>
+    <div class="quinta-grid">
+      <div class="quinta-item"><span class="icono">🏞</span><h3>Río privado</h3><p>Un río limpio solo para huéspedes, donde puedes nadar rodeado de aves y naturaleza.</p></div>
+      <div class="quinta-item"><span class="icono">🏊</span><h3>Tres piscinas + tobogán</h3><p>Uno de los pocos lugares de la zona con piscina. Diversión asegurada para los niños.</p></div>
+      <div class="quinta-item"><span class="icono">🔥</span><h3>Fogata nocturna</h3><p>Termina el día alrededor del fuego, con malvaviscos y cielo estrellado.</p></div>
+      <div class="quinta-item"><span class="icono">⚽</span><h3>Canchas y futbolín</h3><p>Canchas deportivas y área lúdica con futbolín para todas las edades.</p></div>
+      <div class="quinta-item"><span class="icono">🥾</span><h3>Senderos y cascada</h3><p>Caminatas guiadas por senderos hasta la cascada de la zona.</p></div>
+      <div class="quinta-item"><span class="icono">🍖</span><h3>Área de asados</h3><p>Parrilla y comedor exterior para almuerzos largos en familia.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- tours -->
+<section id="tours">
+  <div class="contenedor">
+    <div class="seccion-cabeza">
+      <h2>Tours opcionales</h2>
+      <p>Pregunta al anfitrión por estos servicios adicionales al momento de reservar.</p>
+    </div>
+    <div class="tours-grid">
+      <article class="tour">
+        <h3>Tour Aventura</h3>
+        <p class="duracion">2 a 3 horas</p>
+        <ul>
+          <li>Caminata por senderos</li>
+          <li>Visita a la cascada</li>
+          <li>Tiempo para nadar</li>
+          <li>Fogata nocturna con malvaviscos</li>
+        </ul>
+      </article>
+      <article class="tour">
+        <h3>Desayuno tropical + cascada</h3>
+        <p class="duracion">3 a 4 horas</p>
+        <ul>
+          <li>Desayuno tropical</li>
+          <li>Caminata por senderos</li>
+          <li>Visita a la cascada</li>
+          <li>Tiempo para nadar</li>
+          <li>Fogata nocturna con malvaviscos</li>
+        </ul>
+      </article>
+      <article class="tour">
+        <h3>Experiencia agroturística</h3>
+        <p class="duracion">Media mañana</p>
+        <ul>
+          <li>Desayuno campestre</li>
+          <li>Interacción con animales de granja</li>
+          <li>Cabalgata</li>
+          <li>Caminata, cascada y nado</li>
+          <li>Fogata nocturna con malvaviscos</li>
+        </ul>
+      </article>
+    </div>
+    <p class="tour-nota">Los tours se coordinan directamente con el anfitrión a través del chat de Airbnb y tienen costo adicional.</p>
+  </div>
+</section>
+
+<!-- reseñas -->
+<section id="resenas">
+  <div class="contenedor">
+    <div class="seccion-cabeza">
+      <h2>Lo que dicen los huéspedes</h2>
+      <p>Reseñas reales publicadas en Airbnb.</p>
+    </div>
+    <div class="resenas-grid">
+      <article class="resena">
+        <div class="estrellas" aria-label="5 estrellas">★★★★★</div>
+        <p>«Excelente alojamiento para desconectar y pasar en familia, muy cómodo y limpio, con espacios muy bien cuidados. Nos encantó la tranquilidad del entorno.»</p>
+        <footer>Noelia <span>Santo Domingo · Wasi Loma</span></footer>
+      </article>
+      <article class="resena">
+        <div class="estrellas" aria-label="5 estrellas">★★★★★</div>
+        <p>«Mi Refugio es un escape ideal para quien busca un sitio pacífico en pareja o en familia. La vista desde el balcón es espectacular. ¡Volvería sin dudarlo!»</p>
+        <footer>Jose <span>Quito · Mi Refugio</span></footer>
+      </article>
+      <article class="resena">
+        <div class="estrellas" aria-label="5 estrellas">★★★★★</div>
+        <p>«Fuimos con niños y se divirtieron en el futbolín, la piscina y el río. El área de BBQ es muy completa y familiar. ¡Seguro volveremos!»</p>
+        <footer>Fernanda <span>Quito · Mi Refugio</span></footer>
+      </article>
+      <article class="resena">
+        <div class="estrellas" aria-label="5 estrellas">★★★★★</div>
+        <p>«El lugar es pet friendly, así que mis mascotas también disfrutaron un montón. Pudimos ir caminando al río y nadar. Muy recomendable.»</p>
+        <footer>Diana <span>Wasi Loma</span></footer>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- info práctica -->
+<section id="info">
+  <div class="contenedor">
+    <div class="seccion-cabeza">
+      <h2>Información práctica</h2>
+    </div>
+    <div class="info-grid">
+      <div class="info-item">
+        <h3>📍 Cómo llegar</h3>
+        <p>Pedro Vicente Maldonado, Pichincha, Ecuador. A unas 2 horas de Quito por la vía Calacalí–La Independencia. La dirección exacta se envía al confirmar la reserva.</p>
+      </div>
+      <div class="info-item">
+        <h3>🕑 Horarios</h3>
+        <p>Check-in de 2:00 p.m. a 6:00 p.m. con llegada autónoma. Salida antes de las 12:00 p.m.</p>
+      </div>
+      <div class="info-item">
+        <h3>🐾 Mascotas</h3>
+        <p>Ambas casas son pet friendly. Regístralas al reservar en Airbnb; tienen un costo adicional.</p>
+      </div>
+      <div class="info-item">
+        <h3>💬 Contacto</h3>
+        <p>Escríbeme directo por <a href="https://wa.me/593985933173?text=Hola%2C%20quisiera%20informaci%C3%B3n%20sobre%20las%20casas%20de%20campo" target="_blank" rel="noopener">WhatsApp (+593&nbsp;98&nbsp;593&nbsp;3173)</a> o por el chat de Airbnb. Para tu seguridad, la reserva se paga siempre dentro de la plataforma.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- pie -->
+<footer class="pie">
+  <div class="pie-inner">
+    <p>Quinta Mi Refugio · Pedro Vicente Maldonado, Pichincha, Ecuador</p>
+    <p>Reservas: <a href="https://www.airbnb.com.ec/rooms/49833797" target="_blank" rel="noopener">Mi Refugio</a> · <a href="https://www.airbnb.com.ec/rooms/1221169669467628783" target="_blank" rel="noopener">Wasi Loma</a></p>
+  </div>
+</footer>
+
+<!-- barra fija de reserva en móvil -->
+<div class="reserva-movil" aria-label="Reservar">
+  <a class="boton boton-fogata" href="https://www.airbnb.com.ec/rooms/49833797" target="_blank" rel="noopener">Mi Refugio · 12 pers.</a>
+  <a class="boton boton-borde" href="https://www.airbnb.com.ec/rooms/1221169669467628783" target="_blank" rel="noopener">Wasi Loma · 10 pers.</a>
+</div>
+
+<div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Visor de fotos">
+  <div class="visor-lienzo" id="visor-lienzo">
+    <img id="visor-img" src="" alt="">
+  </div>
+  <p class="visor-pista">Acerca con clic o con la rueda del ratón · Esc para cerrar</p>
+  <button class="visor-boton visor-cerrar" type="button" aria-label="Cerrar visor">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+  </button>
+  <button class="visor-boton visor-ant" type="button" aria-label="Foto anterior">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="visor-boton visor-sig" type="button" aria-label="Foto siguiente">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <p class="visor-contador" id="visor-contador"></p>
+</div>
+
+<script>
+  // ---------- visor de fotos ----------
+  (function(){
+    var visor = document.getElementById('visor');
+    var lienzo = document.getElementById('visor-lienzo');
+    var imagen = document.getElementById('visor-img');
+    var contador = document.getElementById('visor-contador');
+    var fotos = [];
+    var indice = 0;
+    var zoomNivel = 1;   // 1 = foto ajustada a la pantalla
+    var anchoBase = 0;   // ancho de la foto ajustada, se mide al acercar
+    var ZOOM_MAX = 4;
+
+    function enGrande(src){
+      // Pide la versión de mayor resolución a la CDN de Airbnb
+      return src.replace(/im_w=\d+/, 'im_w=1440');
+    }
+
+    function reiniciarZoom(){
+      zoomNivel = 1;
+      anchoBase = 0;
+      imagen.style.width = '';
+      visor.classList.remove('ampliado');
+    }
+
+    // Ajusta el nivel de zoom manteniendo el punto (cx, cy) bajo el cursor
+    function aplicarZoom(nuevo, cx, cy){
+      nuevo = Math.min(ZOOM_MAX, Math.max(1, nuevo));
+      if (nuevo < 1.05) nuevo = 1;
+      if (nuevo === zoomNivel) return;
+
+      var caja = imagen.getBoundingClientRect();
+      var px = (cx - caja.left) / caja.width;
+      var py = (cy - caja.top) / caja.height;
+      if (zoomNivel === 1) anchoBase = caja.width;
+
+      zoomNivel = nuevo;
+      if (zoomNivel === 1){
+        reiniciarZoom();
+        return;
+      }
+      visor.classList.add('ampliado');
+      var nuevoAncho = anchoBase * zoomNivel;
+      var nuevoAlto = nuevoAncho * (caja.height / caja.width);
+      imagen.style.width = nuevoAncho + 'px';
+      var marco = lienzo.getBoundingClientRect();
+      lienzo.scrollLeft = px * nuevoAncho - (cx - marco.left);
+      lienzo.scrollTop  = py * nuevoAlto  - (cy - marco.top);
+    }
+
+    function mostrar(i){
+      indice = (i + fotos.length) % fotos.length;
+      reiniciarZoom();
+      imagen.src = enGrande(fotos[indice].src);
+      imagen.alt = fotos[indice].alt;
+      contador.textContent = (indice + 1) + ' / ' + fotos.length;
+    }
+
+    function abrir(lista, i){
+      fotos = lista;
+      mostrar(i);
+      visor.classList.add('abierto');
+      document.body.classList.add('sin-scroll');
+      visor.querySelector('.visor-cerrar').focus();
+    }
+
+    function cerrar(){
+      reiniciarZoom();
+      visor.classList.remove('abierto');
+      document.body.classList.remove('sin-scroll');
+      imagen.src = '';
+    }
+
+    document.querySelectorAll('.galeria').forEach(function(galeria){
+      var lista = [].slice.call(galeria.querySelectorAll('img'));
+      lista.forEach(function(img, i){
+        img.addEventListener('click', function(){ abrir(lista, i); });
+      });
+    });
+
+    visor.querySelector('.visor-cerrar').addEventListener('click', cerrar);
+    visor.querySelector('.visor-ant').addEventListener('click', function(){ mostrar(indice - 1); });
+    visor.querySelector('.visor-sig').addEventListener('click', function(){ mostrar(indice + 1); });
+
+    // clic sobre la foto: acercar / alejar
+    imagen.addEventListener('click', function(e){
+      e.stopPropagation();
+      if (zoomNivel === 1){
+        aplicarZoom(2.2, e.clientX, e.clientY);
+      } else {
+        aplicarZoom(1, e.clientX, e.clientY);
+      }
+    });
+
+    // rueda del ratón sobre el visor: zoom gradual
+    lienzo.addEventListener('wheel', function(e){
+      e.preventDefault();
+      var factor = e.deltaY < 0 ? 1.2 : 1 / 1.2;
+      aplicarZoom(zoomNivel * factor, e.clientX, e.clientY);
+    }, {passive: false});
+
+    // clic fuera de la foto: cerrar
+    lienzo.addEventListener('click', function(e){
+      if (e.target === lienzo) cerrar();
+    });
+
+    document.addEventListener('keydown', function(e){
+      if (!visor.classList.contains('abierto')) return;
+      if (e.key === 'Escape') cerrar();
+      if (e.key === 'ArrowLeft') mostrar(indice - 1);
+      if (e.key === 'ArrowRight') mostrar(indice + 1);
+    });
+  })();
+
+  // ---------- flechas de las galerías ----------
+  document.querySelectorAll('.galeria-wrap').forEach(function(wrap){
+    var galeria = wrap.querySelector('.galeria');
+    var izq = wrap.querySelector('.flecha-izq');
+    var der = wrap.querySelector('.flecha-der');
+
+    function paso(){ return Math.max(galeria.clientWidth * 0.8, 200); }
+
+    function mover(direccion){
+      var destino = galeria.scrollLeft + direccion * paso();
+      var antes = galeria.scrollLeft;
+      galeria.scrollTo({left: destino, behavior: 'smooth'});
+      // Respaldo: si el desplazamiento suave no avanza, salta directo
+      setTimeout(function(){
+        if (Math.abs(galeria.scrollLeft - antes) < 2) galeria.scrollLeft = destino;
+        actualizar();
+      }, 350);
+    }
+    izq.addEventListener('click', function(){ mover(-1); });
+    der.addEventListener('click', function(){ mover(1); });
+
+    function actualizar(){
+      var max = galeria.scrollWidth - galeria.clientWidth;
+      izq.disabled = galeria.scrollLeft <= 20;
+      der.disabled = galeria.scrollLeft >= max - 20;
+    }
+    galeria.addEventListener('scroll', actualizar, {passive: true});
+    window.addEventListener('resize', actualizar);
+    actualizar();
+  });
+</script>
+</body>
+</html>
